@@ -1,53 +1,31 @@
 <!--article-->
-<script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "mainEntityOfPage":{
-            "@type":"WebPage",
-            "@id":"{{ .Permalink }}"
-        },
-        "headline": "{{ .Title }} - {{ .Site.Title }}",
-        "image": {
-            "@type": "ImageObject",
-            {{ if .Params.image }}
-            "url": "{{ .Params.image | absURL }}",
-            {{ $photo_path := path.Join "/static" .Params.image}}
-            {{ with (imageConfig $photo_path)}}
-            "width": {{ .Width }},
-            "height": {{ .Height }}
-            {{ end }}
-            {{ else }}
-            "url": "{{ .Site.Params.sitelogopath | absURL}}",
-            {{ $photo_path := path.Join "/static" $.Site.Params.sitelogopath}}
-            {{ with (imageConfig $photo_path)}}
-            "width": {{ .Width }},
-            "height": {{ .Height }}
-            {{ end }}
-            {{ end }}
-        },
-        {{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
-        "datePublished": "{{ .PublishDate.Format $iso8601 | printf "%q" | safeHTMLAttr }}",
-        "dateModified": "{{ .Lastmod.Format $iso8601 | printf "%q" | safeHTMLAttr }}",
-        "author": {
-            "@type": "Person",
-            "name": "{{ if .Params.author }}{{ .Params.author }}{{ else }}{{ .Site.Params.author }}{{ end }}",
-            "url": "{{ "/about/" | absURL }}"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "{{ .Site.Title }}",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "{{ .Site.Params.sitelogopath | absURL}}",
-                {{ $photo_path := path.Join "/static" $.Site.Params.sitelogopath}}
-                {{ with (imageConfig $photo_path)}}
-                "width": {{ .Width }},
-                "height": {{ .Height }}
-                {{ end }}
-            }
-        },
-        "description": "{{ if .Params.description }}{{ .Params.description }}{{ else }}{{ .Site.Params.description }}{{ end }}"
-        }
-    }
-</script>
+{{ $iso8601 := "2006-01-02T15:04:05-07:00" }}
+{{ $imageURL := .Site.Params.sitelogopath | absURL }}
+{{ $imagePath := path.Join "/static" .Site.Params.sitelogopath }}
+{{ if .Params.image }}
+{{ $imageURL = .Params.image | absURL }}
+{{ $imagePath = path.Join "/static" .Params.image }}
+{{ end }}
+{{ $image := dict "@type" "ImageObject" "url" $imageURL }}
+{{ with (imageConfig $imagePath) }}
+{{ $image = merge $image (dict "width" .Width "height" .Height) }}
+{{ end }}
+{{ $logoURL := .Site.Params.sitelogopath | absURL }}
+{{ $logoPath := path.Join "/static" .Site.Params.sitelogopath }}
+{{ $logo := dict "@type" "ImageObject" "url" $logoURL }}
+{{ with (imageConfig $logoPath) }}
+{{ $logo = merge $logo (dict "width" .Width "height" .Height) }}
+{{ end }}
+{{ $authorName := .Site.Params.author }}
+{{ if .Params.author }}
+{{ $authorName = .Params.author }}
+{{ end }}
+{{ $description := .Site.Params.description }}
+{{ if .Params.description }}
+{{ $description = .Params.description }}
+{{ end }}
+{{ $mainEntityOfPage := dict "@type" "WebPage" "@id" .Permalink }}
+{{ $author := dict "@type" "Person" "name" $authorName "url" ("/about/" | absURL) }}
+{{ $publisher := dict "@type" "Organization" "name" .Site.Title "logo" $logo }}
+{{ $schema := dict "@context" "https://schema.org" "@type" "Article" "mainEntityOfPage" $mainEntityOfPage "headline" (printf "%s - %s" .Title .Site.Title) "image" $image "datePublished" (.PublishDate.Format $iso8601) "dateModified" (.Lastmod.Format $iso8601) "author" $author "publisher" $publisher "description" $description }}
+{{ printf `<script type="application/ld+json">%s</script>` ($schema | jsonify) | safeHTML }}
