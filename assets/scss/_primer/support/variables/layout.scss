@@ -1,3 +1,6 @@
+@use "sass:math";
+@use "sass:map";
+
 // Layout variables
 
 // these are values for the display CSS property
@@ -33,7 +36,7 @@ $spacer: 8px !default;
 
 // Our spacing scale
 $spacer-0: 0 !default;                  // 0
-$spacer-1: round($spacer / 2) !default; // 4px
+$spacer-1: math.round(math.div($spacer, 2)) !default; // 4px
 $spacer-2: $spacer !default;            // 8px
 $spacer-3: $spacer * 2 !default;        // 16px
 $spacer-4: $spacer * 3 !default;        // 24px
@@ -82,7 +85,7 @@ $spacers-large: (
   12: $spacer-12,
 ) !default;
 
-$spacer-map-extended: map-merge(
+$spacer-map-extended: map.merge(
   (
     0: 0,
     1: $spacer-1,

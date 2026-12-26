@@ -6,9 +6,6 @@
 {{- if .Description -}}
 <meta property="og:description" content="{{ .Description }}" />
 <meta name="twitter:description" content="{{ .Description }}" />
-{{- else if .Params.description -}}
-<meta property="og:description" content="{{ .Params.description }}" />
-<meta name="twitter:description" content="{{ .Params.description }}" />
 {{- else -}}
 {{- if .IsPage -}}
 <meta property="og:description" content="{{ .Summary }}" />

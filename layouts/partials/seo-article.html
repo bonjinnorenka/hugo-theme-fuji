@@ -21,8 +21,8 @@
 {{ $authorName = .Params.author }}
 {{ end }}
 {{ $description := .Site.Params.description }}
-{{ if .Params.description }}
-{{ $description = .Params.description }}
+{{ if .Description }}
+{{ $description = .Description }}
 {{ end }}
 {{ $mainEntityOfPage := dict "@type" "WebPage" "@id" .Permalink }}
 {{ $author := dict "@type" "Person" "name" $authorName "url" ("/about/" | absURL) }}
