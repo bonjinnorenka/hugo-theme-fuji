@@ -3,7 +3,7 @@
     <!-- post meta -->
     {{ partial "bread.html" . }}
     <h1 class="post-item post-title" itemprop="headline">
-        <a href="{{ .Permalink }}">{{ .Title }}</a>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </h1>
     <div class="post-item post-meta">
         {{ partial "post-meta.html" . }}

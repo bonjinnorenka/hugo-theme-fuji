@@ -8,7 +8,7 @@
 {{ range $paginator.Pages }}
 <div class="post">
   <h3 class="post-item post-title-archive">
-    <a href="{{ .Permalink }}">{{ .Title }}</a>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
   </h3>
   <div class="post-item post-meta-archive">
     {{ partial "post-meta.html" . }}
